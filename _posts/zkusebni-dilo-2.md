@@ -1,13 +1,13 @@
 ---
 title: 'Zkusebni dilo 2'
 excerpt: 'Tak to je brutal'
-coverImage: '/assets/blog/dynamic-routing/cover.jpg'
+coverImage: '/assets/blog/preview/cover.jpg'
 date: '2022-03-17T05:35:07.322Z'
 author:
   name: Zkusebni Autor
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
-  url: '/assets/blog/dynamic-routing/cover.jpg'
+  url: '/assets/blog/preview/cover.jpg'
 ---
 
 To je ale dilo. Moew. Totalne vsechno pragmaticke. Meow.
