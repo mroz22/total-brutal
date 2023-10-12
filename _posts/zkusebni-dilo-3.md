@@ -1,5 +1,5 @@
 ---
-title: 'Zkusebni dilo 1'
+title: 'Zkusebni dilo xyz'
 excerpt: 'Tak to je brutal'
 coverImage: '/assets/blog/preview/cover.jpg'
 date: '2022-03-16T05:35:07.322Z'
