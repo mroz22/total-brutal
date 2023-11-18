@@ -10,7 +10,7 @@ ogImage:
   url: '/assets/blog/preview/cover.jpg'
 ---
 
-Dilo 1 Dilo 1 Dilo 1 Dilo 1
+Attic Veletrzni, Praha
 
 ## Nadpis druhe urovne
 
