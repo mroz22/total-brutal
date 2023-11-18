@@ -1,6 +1,6 @@
 ---
 title: 'Zkusebni dilo 1'
-excerpt: 'Tak to je brutal'
+excerpt: 'Tak to je brutal dilo 1'
 coverImage: '/assets/blog/preview/cover.jpg'
 date: '2022-03-16T05:35:07.322Z'
 author:
@@ -10,7 +10,7 @@ ogImage:
   url: '/assets/blog/preview/cover.jpg'
 ---
 
-To je ale dilo. Moew. Totalne vsechno pragmaticke. Meow.
+Dilo 1 Dilo 1 Dilo 1 Dilo 1 Dilo 1 
 
 ## Nadpis druhe urovne
 
