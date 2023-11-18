@@ -1,7 +1,7 @@
 ---
 title: 'Zkusebni dilo 1'
 excerpt: 'Tak to je brutal dilo 1'
-coverImage: '/assets/blog/preview/cover.jpg'
+coverImage: '/assets/100-veletrzni-puda/1.JPG'
 date: '2022-03-16T05:35:07.322Z'
 author:
   name: Zkusebni Autor
