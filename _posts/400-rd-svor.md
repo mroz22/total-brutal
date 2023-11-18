@@ -1,10 +1,10 @@
 ---
-title: 'Zkusebni dilo 3'
+title: 'RD Svor'
 excerpt: 'Tak to je brutal dilo 3'
-coverImage: '/assets/blog/preview/cover.jpg'
-date: '2022-03-16T05:35:07.322Z'
+coverImage: '/assets/400-rd-svor/1.jpg'
+date: '8/2021'
 author:
-  name: Zkusebni Autor
+  name: (C) T0TALBRUTAL
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
   url: '/assets/blog/preview/cover.jpg'
