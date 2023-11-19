@@ -7,7 +7,7 @@ author:
   name: (C) T0TALBRUTAL
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
-  url: '/assets/blog/preview/cover.jpg'
+  url: '/assets/400-rd-svor/1.jpg'
 ---
 
 Dilo 1 Dilo 1 Dilo 1 Dilo 1 

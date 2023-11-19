@@ -7,7 +7,7 @@ author:
   name: (C) T0TALBRUTAL, Svobodovablaha, Turboprojekt
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
-  url: '/assets/blog/preview/cover.jpg'
+  url: '/assets/200-atelier-hermanova-34/1.JPG'
 ---
 
 To je ale dilo. Moew. Totalne vsechno pragmaticke. Meow.
