@@ -5,7 +5,7 @@ coverImage: '/assets/blog/preview/cover.jpg'
 date: '2022-03-16T05:35:07.322Z'
 author:
   name: Zkusebni Autor
-  picture: '/assets/blog/authors/jj.jpeg'
+  link: 'todo'
 ogImage:
   url: '/assets/blog/preview/cover.jpg'
 ---
