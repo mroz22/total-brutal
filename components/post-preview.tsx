@@ -15,7 +15,7 @@ const PostPreview = ({ title, coverImage, date, slug, priority }: Props) => {
       <div></div>
 
       <div>
-        <h3
+        <h2
           style={{
             fontSize: "0.8em",
             position: "relative",
@@ -38,7 +38,7 @@ const PostPreview = ({ title, coverImage, date, slug, priority }: Props) => {
             )}
             {title}
           </Link>
-        </h3>
+        </h2>
         <CoverImage
           slug={slug}
           title={title}
