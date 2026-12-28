@@ -1,6 +1,6 @@
 ---
 title: "Podkrovi Veletrzni"
-excerpt: "Tak to je brutal dilo 1, nejakych par kecicek na jeden dva radky. mnau haf."
+excerpt: ""
 coverImage: "/assets/100-veletrzni-puda/1.JPG"
 date: "3/2023"
 author:
@@ -15,7 +15,4 @@ size: 36
 address: "Praha"
 ---
 
-![Obrazek](/assets/100-veletrzni-puda/1.JPG)
-![Obrazek](/assets/100-veletrzni-puda/1.JPG)
-![Obrazek](/assets/100-veletrzni-puda/1.JPG)
-![Obrazek](/assets/100-veletrzni-puda/1.JPG)
+![Podkroví Veletržní, fotografie 1](/assets/100-veletrzni-puda/1.JPG)
