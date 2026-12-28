@@ -11,12 +11,12 @@ const Authors = ({ authors }: { authors: AuthorType[] }) => {
         marginTop: "0.5em",
       }}
     >
-      <span className="text-sm">autor: </span>
+      <span>autor: </span>
       {authors.map((a, index) => {
         return (
           <span key={index}>
             <Author link={a.link} name={a.name} />
-            {index < authors.length - 1 && <span className="text-sm">, </span>}
+            {index < authors.length - 1 && <span>, </span>}
           </span>
         );
       })}
