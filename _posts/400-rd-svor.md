@@ -7,9 +7,10 @@ author:
   - name: T0TALBRUTAL
 ogImage:
   url: "/assets/400-rd-svor/1.jpg"
-price: "100.000 kc"
-size: 36
-address: "Praha"
+# Cena, velikost (m2) a adresa se na webu zobrazí, až budou vyplněné.
+price: ""
+size:
+address: ""
 ---
 
 ![RD Svor, fotografie 1](/assets/400-rd-svor/1.jpg)
