@@ -7,8 +7,9 @@
 
 @font-face {
   font-family: "W95";
-  src: url("/fonts/w95fa.woff") format("woff");
-  src: url("/fonts/w95fa.woff2") format("woff2");
+  src: url("/fonts/w95fa.woff2") format("woff2"),
+    url("/fonts/w95fa.woff") format("woff");
+  font-display: swap;
 }
 /* Base typography */
 html,
@@ -28,6 +29,7 @@ body {
   text-wrap: initial !important;
   font-size: calc(100vh / 66.27) !important;
   width: 100vh;
+  height: auto; /* poměr stran z atributů width a height, bez poskočení */
 }
 
 /* Logo: always fixed at top, full width, stretched horizontally */
@@ -47,6 +49,9 @@ body {
   padding-top: 2vw;
 
   line-height: 1.1;
+  /* .logo je nadpis h1, písmo zůstává stejné jako u okolního textu */
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .logo .ascii {
@@ -58,12 +63,11 @@ body {
   white-space: pre; /* Preserve formatting */
 }
 
-/* Main area: covers the entire viewport */
+/* Main area: right column with photos, scrolls with the page */
 .main {
-  position: fixed;
+  position: absolute;
   top: 0;
   right: 0;
-  bottom: 0;
   z-index: 2;
   display: flex;
   align-items: right;
@@ -73,9 +77,8 @@ body {
 
 .landing-image {
   position: relative;
-  height: 100vh; /* Force container height to equal viewport height */
-  overflow: scroll;
   padding: 0.3rem;
+  min-width: 0; /* keep the column within .main max-width */
 }
 
 .landing-image img {
@@ -249,7 +252,7 @@ details[open] {
 
   /* Logo remains at the top as a static element */
   .logo {
-    position: auto;
+    position: absolute;
     writing-mode: horizontal-tb; /* or vertical-rl */
     top: 0;
     left: 0;
@@ -282,7 +285,7 @@ details[open] {
   /* Reorder children so that .main (landing image) comes before .side */
   .main {
     position: relative;
-    top: 140px;
+    margin-top: 140px;
     width: 100vw;
     max-width: initial;
   }
@@ -328,7 +331,7 @@ details[open] {
   /* Ensure contacts and billing items are centered */
   .contacts {
     position: static;
-    padding-top: 50vw;
+    padding-top: calc(50vw - 140px);
     width: 100%;
     font-size: clamp(1rem, 2vw + 0.8rem, 2rem);
     text-align: center;
@@ -349,6 +352,10 @@ details[open] {
   }
   .billing p {
     margin-bottom: 2vh;
+  }
+
+  .billing a {
+    overflow-wrap: anywhere;
   }
 
   /* Toggle styling for any details inside the side section remains similar */

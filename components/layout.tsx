@@ -1,15 +1,13 @@
-import Footer from "./footer";
-import Meta from "./meta";
+import Meta, { MetaProps } from "./meta";
 
-type Props = {
-  preview?: boolean;
+type Props = MetaProps & {
   children: React.ReactNode;
 };
 
-const Layout = ({ children }: Props) => {
+const Layout = ({ children, ...meta }: Props) => {
   return (
     <>
-      <Meta />
+      <Meta {...meta} />
       {children}
     </>
   );

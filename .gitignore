@@ -33,3 +33,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# vygenerováno skriptem scripts/prepare.mjs
+/public/_img/
+/public/sitemap.xml
+/public/robots.txt
+/generated/

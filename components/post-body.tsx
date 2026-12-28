@@ -6,7 +6,6 @@ type Props = {
 
 const PostBody = ({ content }: Props) => {
   return (
-    // todo: breakpoint for mobile
     <div>
       <div
         className={markdownStyles["markdown"]}

@@ -1,27 +1,28 @@
-import cn from "classnames";
 import Link from "next/link";
 import Image from "next/image";
+import { getImage } from "../lib/images";
 
 type Props = {
   title: string;
   src: string;
   slug?: string;
+  priority?: boolean;
 };
 
-const CoverImage = ({ title, src, slug }: Props) => {
+const CoverImage = ({ title, src, slug, priority }: Props) => {
+  const info = getImage(src);
   const image = (
     <Image
       src={src}
       alt={title}
-      className={cn("shadow-sm w-full", {
-        "hover:shadow-lg transition-shadow duration-200": slug,
-      })}
-      width={1300}
-      height={630}
+      width={info ? info.width : 1300}
+      height={info ? info.height : 630}
+      sizes="(max-width: 768px) 100vw, 60vw"
+      priority={priority}
     />
   );
   return (
-    <div className="sm:mx-0">
+    <div>
       {slug ? (
         <Link as={`/posts/${slug}`} href="/posts/[slug]" aria-label={title}>
           {image}
