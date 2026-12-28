@@ -10,8 +10,15 @@ type ImageInfo = {
 
 const manifest = images as Record<string, ImageInfo>;
 
+// Klíčem je cesta k originálu, jak je zapsaná v _posts. Odkaz v Markdownu
+// může mít mezery zapsané jako %20, proto se zkusí i dekódovaná podoba.
 export function getImage(src: string): ImageInfo | undefined {
-  return manifest[src];
+  if (manifest[src]) return manifest[src];
+  try {
+    return manifest[decodeURI(src)];
+  } catch {
+    return undefined;
+  }
 }
 
 // Atributy pro <img> s předem zmenšenými variantami.
