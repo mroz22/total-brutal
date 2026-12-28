@@ -2,7 +2,7 @@
 title: "Narran Laser"
 excerpt: ""
 coverImage: "/assets/300-narran/1.jpeg"
-# Datum se nezobrazuje, dokud ho studio nepotvrdí (fotky jsou z roku 2023).
+# Datum se nezobrazuje, dokud ho studio nepotvrdí (fotky ze stavby jsou z 1/2023 a 6/2023).
 # date: "11/2021"
 author:
   - name: Rudolf Architects, T0TALBRUTAL

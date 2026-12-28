@@ -2,7 +2,8 @@
 title: "Podkrovi Veletrzni"
 excerpt: ""
 coverImage: "/assets/100-veletrzni-puda/1.JPG"
-date: "3/2023"
+# Datum se nezobrazuje, dokud ho studio nepotvrdí (fotka ze stavby je z 8/2023).
+# date: "3/2023"
 author:
   - name: T0TALBRUTAL
     link: "https://www.totalbrutal.cz/"

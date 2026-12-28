@@ -2,7 +2,8 @@
 title: "Atelier Hermanova 34, Praha"
 excerpt: ""
 coverImage: "/assets/200-atelier-hermanova-34/1.JPG"
-date: "6/2021"
+# Datum se nezobrazuje, dokud ho studio nepotvrdí (fotky ze stavby jsou ze 7/2021).
+# date: "6/2021"
 author:
   - name: T0TALBRUTAL
     link: "https://www.totalbrutal.cz/"
