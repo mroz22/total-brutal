@@ -4,7 +4,9 @@ Web architektonického studia T0TALBRUTAL. Je to statický web v Next.js: projek
 
 ## Jak přidat nebo upravit projekt
 
-1. Fotky nahraj do nové složky v `public/assets`, například `public/assets/500-novy-projekt/1.jpg`. Stačí originály z fotoaparátu nebo telefonu, zmenšené verze se vytvoří při sestavení samy.
+1. Fotky nahraj do nové složky v `public/assets`, například `public/assets/500-novy-projekt/1.jpg`. Stačí originály v plném rozlišení, zmenšené verze se vytvoří při sestavení samy.
+   - Fotky musí být JPEG nebo PNG. Formát HEIC z iPhonu skript nezpracuje (na iPhonu nastav Fotoaparát > Formáty > Nejkompatibilnější, nebo fotky vyexportuj jako JPEG).
+   - Repozitář je veřejný a originály jsou na webu ke stažení. Před nahráním z fotek odstraň polohu (GPS), jinak ji uvidí kdokoli.
 2. Vytvoř soubor `_posts/500-novy-projekt.md`. Název souboru je zároveň adresa stránky (`/posts/500-novy-projekt`) a číslo na začátku určuje pořadí na úvodní stránce.
 3. Na začátek souboru napiš hlavičku a pod ni text a fotky:
 
@@ -52,7 +54,7 @@ npm run build    # hotový web do složky out/
 npm start        # zobrazí obsah out/ na http://localhost:3000
 ```
 
-`npm run dev` i `npm run build` nejdřív spustí `scripts/prepare.mjs`. Ten zmenší fotky do `public/_img` (WebP v šířkách 640 až 2560 px a JPEG 1200 px pro náhled při sdílení) a vytvoří `sitemap.xml` a `robots.txt`. Tyto soubory se do gitu neukládají.
+`npm run dev` i `npm run build` nejdřív spustí `scripts/prepare.mjs`. Ten zmenší fotky do `public/_img` (WebP v šířkách 640 až 2560 px a JPEG 1200 px pro náhled při sdílení) a vytvoří `sitemap.xml` a `robots.txt`. Tyto soubory se do gitu neukládají. Když projekt odkazuje na fotku, která neexistuje (stačí jiná velikost písmen, `1.JPG` místo `1.jpg`), nebo není JPEG či PNG, skript vypíše chybu a sestavení se zastaví.
 
 ## Adresa webu
 
@@ -80,7 +82,7 @@ Verzi Node.js vezme Cloudflare ze souboru `.node-version`. Hlavičky jsou v `hos
 SITE_URL=https://www.totalbrutal.cz npm run build:ftp
 ```
 
-Pak nahraj celý obsah složky `out/` do kořene webu, včetně skrytého souboru `.htaccess`. Ten zajistí adresy bez přípony `.html`, stránku 404, hlavičky a cache (`hosting/forpsi/.htaccess`). Přesměrování z http na https je v něm zakomentované, zapni ho až po vyzkoušení na hostingu.
+Pak nahraj celý obsah složky `out/` do kořene webu, včetně skrytého souboru `.htaccess`. Ten zajistí adresy bez přípony `.html` (adresa s lomítkem na konci se přesměruje na verzi bez něj), stránku 404, hlavičky a cache (`hosting/forpsi/.htaccess`). Přesměrování z http na https je v něm zakomentované, zapni ho až po vyzkoušení na hostingu.
 
 ## Písmo
 
