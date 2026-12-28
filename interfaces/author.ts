@@ -1,6 +1,6 @@
 type Author = {
   name: string
-  link: string
+  link?: string
 }
 
 export default Author
