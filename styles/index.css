@@ -72,12 +72,14 @@ body {
   display: flex;
   align-items: right;
   justify-content: right;
+  width: 60vw; /* šířka sloupce i před načtením fotek, bez poskočení */
   max-width: 60vw;
 }
 
 .landing-image {
   position: relative;
   padding: 0.3rem;
+  width: 100%;
   min-width: 0; /* keep the column within .main max-width */
 }
 
