@@ -1,61 +1,87 @@
-# A statically generated blog example using Next.js, Markdown, and TypeScript
+# T0TALBRUTAL
 
-This is the existing [blog-starter](https://github.com/vercel/next.js/tree/canary/examples/blog-starter) plus TypeScript.
+Web architektonického studia T0TALBRUTAL. Je to statický web v Next.js: projekty jsou soubory Markdown ve složce `_posts`, fotky leží v `public/assets` a sestavení vytvoří hotové stránky ve složce `out/`. Server ani databázi web nepotřebuje.
 
-This example showcases Next.js's [Static Generation](https://nextjs.org/docs/basic-features/pages) feature using Markdown files as the data source.
+## Jak přidat nebo upravit projekt
 
-The blog posts are stored in `/_posts` as Markdown files with front matter support. Adding a new Markdown file in there will create a new blog post.
+1. Fotky nahraj do nové složky v `public/assets`, například `public/assets/500-novy-projekt/1.jpg`. Stačí originály z fotoaparátu nebo telefonu, zmenšené verze se vytvoří při sestavení samy.
+2. Vytvoř soubor `_posts/500-novy-projekt.md`. Název souboru je zároveň adresa stránky (`/posts/500-novy-projekt`) a číslo na začátku určuje pořadí na úvodní stránce.
+3. Na začátek souboru napiš hlavičku a pod ni text a fotky:
 
-To create the blog posts we use [`remark`](https://github.com/remarkjs/remark) and [`remark-html`](https://github.com/remarkjs/remark-html) to convert the Markdown files into an HTML string, and then send it down as a prop to the page. The metadata of every post is handled by [`gray-matter`](https://github.com/jonschlinkert/gray-matter) and also sent in props to the page.
+```markdown
+---
+title: "Nový projekt"
+excerpt: "Jedna nebo dvě věty o projektu. Zobrazí se ve vyhledávači a při sdílení odkazu."
+coverImage: "/assets/500-novy-projekt/1.jpg"
+date: "5/2026"
+author:
+  - name: T0TALBRUTAL
+    link: "https://www.totalbrutal.cz/"
+  - name: Spolupracovník bez webu
+ogImage:
+  url: "/assets/500-novy-projekt/1.jpg"
+price: ""
+size:
+address: ""
+---
 
-## Demo
+Text projektu.
 
-[https://next-blog-starter.vercel.app/](https://next-blog-starter.vercel.app/)
-
-## Deploy your own
-
-Deploy the example using [Vercel](https://vercel.com?utm_source=github&utm_medium=readme&utm_campaign=next-example) or preview live with [StackBlitz](https://stackblitz.com/github/vercel/next.js/tree/canary/examples/blog-starter)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vercel/next.js/tree/canary/examples/blog-starter&project-name=blog-starter&repository-name=blog-starter)
-
-### Related examples
-
-- [WordPress](/examples/cms-wordpress)
-- [DatoCMS](/examples/cms-datocms)
-- [Sanity](/examples/cms-sanity)
-- [TakeShape](/examples/cms-takeshape)
-- [Prismic](/examples/cms-prismic)
-- [Contentful](/examples/cms-contentful)
-- [Strapi](/examples/cms-strapi)
-- [Agility CMS](/examples/cms-agilitycms)
-- [Cosmic](/examples/cms-cosmic)
-- [ButterCMS](/examples/cms-buttercms)
-- [Storyblok](/examples/cms-storyblok)
-- [GraphCMS](/examples/cms-graphcms)
-- [Kontent](/examples/cms-kontent)
-- [Umbraco Heartcore](/examples/cms-umbraco-heartcore)
-- [Builder.io](/examples/cms-builder-io)
-- [TinaCMS](/examples/cms-tina/)
-- [Enterspeed](/examples/cms-enterspeed)
-
-## How to use
-
-Execute [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app) with [npm](https://docs.npmjs.com/cli/init), [Yarn](https://yarnpkg.com/lang/en/docs/cli/create/), or [pnpm](https://pnpm.io) to bootstrap the example:
-
-```bash
-npx create-next-app --example blog-starter blog-starter-app
+![Nový projekt, pohled z ulice](/assets/500-novy-projekt/1.jpg)
+![Nový projekt, interiér](/assets/500-novy-projekt/2.jpg)
 ```
 
-```bash
-yarn create next-app --example blog-starter blog-starter-app
-```
+Co znamenají pole v hlavičce:
+
+- `title`: název projektu, zobrazí se na úvodní stránce i v detailu.
+- `excerpt`: krátký popis pro vyhledávače a náhled při sdílení. Když je prázdný, použije se popis webu ze `site.config.js`.
+- `coverImage`: fotka na úvodní stránce. `ogImage` je fotka pro náhled při sdílení.
+- `date`, `address`, `size` (v m2) a `price`: údaje pod názvem projektu. Prázdné pole se nezobrazí. Řádek začínající `#` je poznámka a na webu se neobjeví.
+- `author`: jeden nebo více autorů. `link` je nepovinný, bez něj se jméno vypíše bez odkazu.
+
+Text v hranatých závorkách u fotky je její popis pro nevidomé a pro vyhledávače.
+
+## Spuštění na počítači
+
+Potřebuješ Node.js 24 (verze je v `.node-version`).
 
 ```bash
-pnpm create next-app --example blog-starter blog-starter-app
+npm ci
+npm run dev      # vývojový server na http://localhost:3000
+npm run build    # hotový web do složky out/
+npm start        # zobrazí obsah out/ na http://localhost:3000
 ```
 
-Your blog should be up and running on [http://localhost:3000](http://localhost:3000)! If it doesn't work, post on [GitHub discussions](https://github.com/vercel/next.js/discussions).
+`npm run dev` i `npm run build` nejdřív spustí `scripts/prepare.mjs`. Ten zmenší fotky do `public/_img` (WebP v šířkách 640 až 2560 px a JPEG 1200 px pro náhled při sdílení) a vytvoří `sitemap.xml` a `robots.txt`. Tyto soubory se do gitu neukládají.
 
-Deploy it to the cloud with [Vercel](https://vercel.com/new?utm_source=github&utm_medium=readme&utm_campaign=next-example) ([Documentation](https://nextjs.org/docs/deployment)).
+## Adresa webu
 
-# Notes
+Adresa je na jednom místě v `site.config.js`. Používají ji značky canonical a og:url, náhledové obrázky, `sitemap.xml` a `robots.txt`. Při sestavení ji jde přepsat proměnnou prostředí `SITE_URL`, například `SITE_URL=https://www.totalbrutal.cz npm run build`.
+
+Dokud na www.totalbrutal.cz běží starý web, zůstává v nastavení adresa na Vercelu.
+
+## Nasazení
+
+Všechny tři možnosti používají stejný statický výstup ze složky `out/`.
+
+**Vercel (současný stav).** Každý push do `main` se nasadí do produkce, každý pull request dostane náhled. Hlavičky a cache jsou ve `vercel.json`.
+
+**Cloudflare Pages.** Při zakládání projektu z GitHubu nastav:
+
+- Build command: `npm run build:cloudflare`
+- Build output directory: `out`
+- Proměnná prostředí `SITE_URL` s adresou webu
+
+Verzi Node.js vezme Cloudflare ze souboru `.node-version`. Hlavičky jsou v `hosting/cloudflare/_headers` a příkaz je zkopíruje do `out/`.
+
+**Webhosting přes FTP (například Forpsi).**
+
+```bash
+SITE_URL=https://www.totalbrutal.cz npm run build:ftp
+```
+
+Pak nahraj celý obsah složky `out/` do kořene webu, včetně skrytého souboru `.htaccess`. Ten zajistí adresy bez přípony `.html`, stránku 404, hlavičky a cache (`hosting/forpsi/.htaccess`). Přesměrování z http na https je v něm zakomentované, zapni ho až po vyzkoušení na hostingu.
+
+## Písmo
+
+Web používá písmo W95FA od Alina Sava (FontsArena.com) pod licencí SIL Open Font License 1.1. Licence je v `public/fonts/OFL.txt` a musí zůstat u souborů písma. Ostatní text používá systémová písma.
