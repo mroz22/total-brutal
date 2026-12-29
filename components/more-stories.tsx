@@ -1,39 +1,30 @@
-import PostPreview from './post-preview'
-import type Post from '../interfaces/post'
+import PostPreview from "./post-preview";
+import type Post from "../interfaces/post";
 
 type Props = {
-  posts: Post[]
-}
-
+  posts: Post[];
+};
 
 const MoreStories = ({ posts }: Props) => {
-  console.log(posts)
-
+  const sorted = [...posts].sort((a, b) =>
+    a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0
+  );
   return (
     <section>
       <div>
-        {posts.sort(function (a, b) {
-          if (a.slug < b.slug) {
-            return -1;
-          }
-          if (a.slug > b.slug) {
-            return 1;
-          }
-          return 0;
-        }).map((post) => (
+        {sorted.map((post, index) => (
           <PostPreview
             key={post.slug}
             title={post.title}
             coverImage={post.coverImage}
             date={post.date}
-            author={post.author}
             slug={post.slug}
-            excerpt={post.excerpt}
+            priority={index === 0}
           />
         ))}
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default MoreStories
+export default MoreStories;

@@ -7,14 +7,32 @@
 
 @font-face {
   font-family: "W95";
-  src: url("/fonts/w95fa.woff") format("woff");
-  src: url("/fonts/w95fa.woff2") format("woff2");
+  src: url("/fonts/w95fa.woff2") format("woff2"),
+    url("/fonts/w95fa.woff") format("woff");
+  font-display: block; /* text počká na písmo, nezobrazí se nejdřív jiným */
+}
+/* Záložní písmo se stejnou šířkou a výškou řádku jako W95FA. Než se W95
+   načte, rozvržení se počítá s ním, takže stránka po načtení neposkočí.
+   Hodnoty: W95FA má ascent 0,770 a descent 0,171 em a je o 12,4 % užší
+   než Arial. unicode-range jsou znaky, které W95FA má. Ostatní (č, ř, ž…)
+   se vykreslí systémovým písmem stejně jako po načtení W95. */
+@font-face {
+  font-family: "W95 Fallback";
+  src: local("Arial"), local("ArialMT"), local("Helvetica"), local("Liberation Sans"),
+    local("Arimo");
+  size-adjust: 87.6%;
+  ascent-override: 87.9%;
+  descent-override: 19.5%;
+  line-gap-override: 0%;
+  unicode-range: U+20-5F, U+61-7E, U+A0, U+A7, U+AD, U+C0-CF, U+D1-D6, U+D8-DD,
+    U+DF-EF, U+F1-F6, U+F8-FD, U+FF, U+152-153, U+178, U+2018-2019, U+201C-201D,
+    U+20AC;
 }
 /* Base typography */
 html,
 body {
   height: 100%;
-  font-family: W95, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+  font-family: W95, "W95 Fallback", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif,
     Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji;
   background: #fff;
@@ -28,6 +46,7 @@ body {
   text-wrap: initial !important;
   font-size: calc(100vh / 66.27) !important;
   width: 100vh;
+  height: auto; /* poměr stran z atributů width a height, bez poskočení */
 }
 
 /* Logo: always fixed at top, full width, stretched horizontally */
@@ -47,6 +66,9 @@ body {
   padding-top: 2vw;
 
   line-height: 1.1;
+  /* .logo je nadpis h1, písmo zůstává stejné jako u okolního textu */
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .logo .ascii {
@@ -58,24 +80,24 @@ body {
   white-space: pre; /* Preserve formatting */
 }
 
-/* Main area: covers the entire viewport */
+/* Main area: right column with photos, scrolls with the page */
 .main {
-  position: fixed;
+  position: absolute;
   top: 0;
   right: 0;
-  bottom: 0;
   z-index: 2;
   display: flex;
   align-items: right;
   justify-content: right;
+  width: 60vw; /* šířka sloupce i před načtením fotek, bez poskočení */
   max-width: 60vw;
 }
 
 .landing-image {
   position: relative;
-  height: 100vh; /* Force container height to equal viewport height */
-  overflow: scroll;
   padding: 0.3rem;
+  width: 100%;
+  min-width: 0; /* keep the column within .main max-width */
 }
 
 .landing-image img {
@@ -209,7 +231,7 @@ details[open] {
 /* Tooltip styling */
 .tooltip {
   position: absolute;
-  font-size: 1.8vh;
+  font-size: max(1.8vh, 12px); /* čitelné i na nízkém okně */
   pointer-events: none;
   z-index: 1000;
   white-space: nowrap;
@@ -249,7 +271,7 @@ details[open] {
 
   /* Logo remains at the top as a static element */
   .logo {
-    position: auto;
+    position: absolute;
     writing-mode: horizontal-tb; /* or vertical-rl */
     top: 0;
     left: 0;
@@ -282,7 +304,7 @@ details[open] {
   /* Reorder children so that .main (landing image) comes before .side */
   .main {
     position: relative;
-    top: 140px;
+    margin-top: 140px;
     width: 100vw;
     max-width: initial;
   }
@@ -328,7 +350,7 @@ details[open] {
   /* Ensure contacts and billing items are centered */
   .contacts {
     position: static;
-    padding-top: 50vw;
+    padding-top: calc(50vw - 140px);
     width: 100%;
     font-size: clamp(1rem, 2vw + 0.8rem, 2rem);
     text-align: center;
@@ -349,6 +371,19 @@ details[open] {
   }
   .billing p {
     margin-bottom: 2vh;
+  }
+
+  .billing a {
+    overflow-wrap: anywhere;
+    display: inline-block;
+  }
+
+  /* „Copied!“ pod adresou uprostřed, ať nepřeteče přes pravý okraj */
+  .tooltip {
+    left: 50%;
+    top: 100%;
+    transform: translateX(-50%);
+    padding-left: 0;
   }
 
   /* Toggle styling for any details inside the side section remains similar */

@@ -1,24 +1,21 @@
 import CoverImage from "./cover-image";
 import Link from "next/link";
-import type AuthorType from "../interfaces/author";
-import Authors from "./authors";
 
 type Props = {
   title: string;
   coverImage: string;
-  date: string;
-  excerpt: string;
-  author: AuthorType[];
+  date?: string;
   slug: string;
+  priority?: boolean;
 };
 
-const PostPreview = ({ title, coverImage, date, author, slug }: Props) => {
+const PostPreview = ({ title, coverImage, date, slug, priority }: Props) => {
   return (
     <div>
       <div></div>
 
       <div>
-        <h3
+        <h2
           style={{
             fontSize: "0.8em",
             position: "relative",
@@ -32,17 +29,22 @@ const PostPreview = ({ title, coverImage, date, author, slug }: Props) => {
             textDecoration: "none",
           }}
         >
-          <Link
-            as={`/posts/${slug}`}
-            href="/posts/[slug]"
-            className="hover:underline text-sm"
-          >
-            {date}
-            {"\n"}
+          <Link as={`/posts/${slug}`} href="/posts/[slug]">
+            {date && (
+              <>
+                {date}
+                {"\n"}
+              </>
+            )}
             {title}
           </Link>
-        </h3>
-        <CoverImage slug={slug} title={title} src={coverImage} />
+        </h2>
+        <CoverImage
+          slug={slug}
+          title={title}
+          src={coverImage}
+          priority={priority}
+        />
       </div>
     </div>
   );
